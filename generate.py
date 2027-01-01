@@ -1,18 +1,24 @@
-import os, requests, datetime
+import os, requests, datetime, json
 
 token = os.environ.get("HF_TOKEN")
 today = datetime.date.today().strftime("%Y-%m-%d")
 
 prompt = f"Write a short romantic Urdu-English love story of Usama and Zainab for {today}, 300 words, sweet and emotional, in Roman Urdu."
 
-headers = {"Authorization": f"Bearer {token}"}
-data = {"inputs": prompt, "parameters": {"max_new_tokens": 500, "temperature": 0.8}}
+headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+data = {
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "messages": [{"role": "user", "content": prompt}],
+  "max_tokens": 800,
+  "temperature": 0.8
+}
 
-r = requests.post("https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct-v0.3", headers=headers, json=data)
+r = requests.post("https://router.huggingface.co/v1/chat/completions", headers=headers, json=data)
 result = r.json()
+print(result)
 
 try:
-    text = result[0]['generated_text']
+    text = result['choices'][0]['message']['content']
 except:
     text = str(result)
 
