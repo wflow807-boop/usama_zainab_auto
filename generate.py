@@ -7,8 +7,7 @@ prompt = f"Write a short romantic Urdu-English love story of Usama and Zainab fo
 
 headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 data = {
-  "model": "mistralai/Mistral-7B-Instruct-v0.3",
-  "messages": [{"role": "user", "content": prompt}],
+"model": "Qwen/Qwen2.5-7B-Instruct",  "messages": [{"role": "user", "content": prompt}],
   "max_tokens": 800,
   "temperature": 0.8
 }
