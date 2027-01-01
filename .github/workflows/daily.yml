@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: |
+          git config user.name "Usama Bot"
+          git config user.email "bot@usama.com"
+          git pull origin main --rebase
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -18,9 +22,6 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
       - run: |
-          git config user.name "Usama Bot"
-          git config user.email "bot@usama.com"
-          git pull origin main --rebase
           git add .
           git commit -m "Daily story" || exit 0
           git push
